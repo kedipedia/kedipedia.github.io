@@ -65,12 +65,13 @@ ul.pts b{color:var(--teal)}
 .pair .q{font-weight:800;font-size:18.5px;margin-bottom:6px}
 .pair .a{color:var(--soft);font-size:16.5px;line-height:1.4}
 .pair .a::before{content:"→ ";color:var(--teal);font-weight:800}
-.zgrid{display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:1fr;gap:16px 22px;margin-top:22px;height:400px}
-.zc{display:grid;grid-template-columns:58px 1fr;gap:16px;align-items:center;background:var(--card);border:2px solid var(--line);border-radius:20px;padding:12px 22px;box-shadow:0 10px 0 -5px var(--ginger-d)}
-.zi{width:58px;height:58px;border-radius:50%;background:var(--chip);border:2px solid var(--line);display:grid;place-items:center;font-size:28px}
-.zq{font-weight:800;font-size:19px;line-height:1.3}
-.zl{display:inline-block;margin:6px 0 2px;font-size:12.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--teal)}
-.za{color:var(--soft);font-size:16px;line-height:1.4}
+.zgrid{display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:1fr;gap:20px 24px;margin-top:26px;height:400px}
+.zc{display:grid;grid-template-columns:62px 1fr;gap:18px;align-items:center;background:var(--card);border:2px solid var(--line);border-radius:20px;padding:12px 22px;box-shadow:0 10px 0 -5px var(--ginger-d)}
+.zi{width:62px;height:62px;border-radius:50%;background:var(--chip);border:2px solid var(--line);display:grid;place-items:center;font-size:28px}
+.zq{font-weight:800;font-size:22px;line-height:1.25}
+.zw{color:var(--ink);opacity:.85;font-size:16.5px;line-height:1.4;margin-top:6px}
+.zl{display:inline-block;margin:10px 0 2px;font-size:12.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--teal)}
+.za{color:var(--soft);font-size:16.5px;line-height:1.4}
 /* kontroller */
 .ui{position:fixed;left:0;right:0;bottom:0;display:flex;align-items:center;justify-content:center;gap:10px;padding:10px;z-index:5;pointer-events:none}
 .ui button{all:unset;pointer-events:auto;cursor:pointer;background:rgba(42,31,23,.9);border:2px solid var(--line);color:var(--ink);width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-size:20px;font-weight:800}
@@ -345,12 +346,10 @@ ul.pts b{color:var(--teal)}
   <div class="kicker">Süreç</div>
   <h2>Karşılaşılan zorluklar ve çözümler</h2>
   <div class="zgrid">
-    <div class="zc"><div class="zi">🔇</div><div><div class="zq">Tarayıcılar tıklamadan ses çalmaya izin vermiyor</div><div class="zl">Çözüm</div><div class="za">Siteye “Kedipedia’ya gir” karşılama ekranı eklendi; ilk tıklamadan sonra kedi mırlıyor.</div></div></div>
-    <div class="zc"><div class="zi">🌐</div><div><div class="zq">Bazı dış servisler yanıt vermiyor veya engelliyor</div><div class="zl">Çözüm</div><div class="za">Önemli fotoğraflar siteye gömüldü; servis gelmezse yedek gösterim ve uyarı mesajı çıkıyor.</div></div></div>
-    <div class="zc"><div class="zi">🧠</div><div><div class="zq">Yapay zekâ modeli her zaman yüklenemiyor</div><div class="zl">Çözüm</div><div class="za">İki farklı model kaynağı deneniyor; olmazsa “Tekrar dene” düğmesi çıkıyor.</div></div></div>
-    <div class="zc"><div class="zi">👥</div><div><div class="zq">Hesap değişince favoriler ve patiler karışıyordu</div><div class="zl">Çözüm</div><div class="za">Kişisel veriler hesaba göre ayrıldı; patiler veritabanında tutuluyor.</div></div></div>
-    <div class="zc"><div class="zi">🗄️</div><div><div class="zq">Yeni tablo eklenince paylaşımlar görünmez oldu</div><div class="zl">Çözüm</div><div class="za">Sorgularda hangi tablo ilişkisinin kullanılacağı açıkça yazıldı.</div></div></div>
-    <div class="zc"><div class="zi">📱</div><div><div class="zq">Telefonda dokunmatik kullanım</div><div class="zl">Çözüm</div><div class="za">Okşama, uzun basma ve kaydırılan menü için ayrı dokunmatik davranışlar yazıldı.</div></div></div>
+    <div class="zc"><div class="zi">🔇</div><div><div class="zq">Kedi tıklamadan mırlamıyordu</div><div class="zw">Tarayıcılar, ziyaretçi bir yere tıklamadan ses çalmaya izin vermiyor.</div><div class="zl">Çözüm</div><div class="za">Girişe “Kedipedia’ya gir 🐾” ekranı koydum; o tıklamadan sonra kedi mırlıyor.</div></div></div>
+    <div class="zc"><div class="zi">📸</div><div><div class="zq">Paylaştığım fotoğraf kayboluyordu</div><div class="zw">Pati özelliğini ekleyince veritabanı paylaşımı kimin yaptığını karıştırdı, yeni paylaşımlar listede çıkmadı.</div><div class="zl">Çözüm</div><div class="za">Sorguda hangi bağlantıya bakılacağını açıkça yazdım.</div></div></div>
+    <div class="zc"><div class="zi">👥</div><div><div class="zq">Hesap değiştirince favoriler karışıyordu</div><div class="zw">Bir hesabın favorileri ve patileri diğer hesapta da görünüyordu.</div><div class="zl">Çözüm</div><div class="za">Her hesabın favorileri ve patileri artık ayrı tutuluyor.</div></div></div>
+    <div class="zc"><div class="zi">🐈</div><div><div class="zq">Kedi ırkı servisi çalışmayı bıraktı</div><div class="zw">Kullandığım bir servis siteye cevap vermeyince karşılaştırma aracı “yükleniyor”da kaldı.</div><div class="zl">Çözüm</div><div class="za">Bilgiler başka bir kaynaktan alınıyor, önemli fotoğraflar da siteye gömüldü.</div></div></div>
   </div>
   <div class="foot"><span>Kedipedia</span><span>Zeynep Esin Kurtuluş</span></div>
 </section>
