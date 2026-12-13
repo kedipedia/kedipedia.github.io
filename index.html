@@ -10,13 +10,13 @@ try { var t = localStorage.getItem("kp_tema"); if (!/^(acik|orta|koyu)$/.test(t 
 <title>Kedipedia</title>
 <meta name="description" content="Türkçe kedi ırkları ansiklopedisi: fotoğraflar, Türk kedileri, favoriler ve her gün yeni bir kedi bilgisi.">
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://zynpsn.github.io/kedipedia/">
+<meta property="og:url" content="https://kedipedia.netlify.app/">
 <meta property="og:title" content="Kedipedia">
 <meta property="og:description" content="Türkçe kedi ırkları ansiklopedisi ve günün kedi bilgisi.">
-<meta property="og:image" content="https://zynpsn.github.io/kedipedia/kedipedia-paylasim.png">
+<meta property="og:image" content="https://kedipedia.netlify.app/kedipedia-paylasim.png">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://zynpsn.github.io/kedipedia/kedipedia-paylasim.png">
+<meta name="twitter:image" content="https://kedipedia.netlify.app/kedipedia-paylasim.png">
 <link rel="icon" type="image/png" href="kedipedia-simge.png">
 <link rel="apple-touch-icon" href="kedipedia-simge.png">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23d4b08c'/%3E%3Cg transform='translate%288 6%29 scale%28.84%29'%3E%3Cellipse cx='18' cy='42' rx='11' ry='14' fill='%236b4226'/%3E%3Cellipse cx='38' cy='18' rx='11' ry='14' fill='%236b4226'/%3E%3Cellipse cx='62' cy='18' rx='11' ry='14' fill='%236b4226'/%3E%3Cellipse cx='82' cy='42' rx='11' ry='14' fill='%236b4226'/%3E%3Cpath d='M28 60 L32 38 L44 52 Q50 50 56 52 L68 38 L72 60 Q78 72 70 82 Q62 94 50 94 Q38 94 30 82 Q22 72 28 60 Z' fill='%233b2a1e'/%3E%3Cellipse cx='42' cy='68' rx='3.5' ry='4.5' fill='%23f8f1e7'/%3E%3Cellipse cx='58' cy='68' rx='3.5' ry='4.5' fill='%23f8f1e7'/%3E%3C/g%3E%3C/svg%3E">
@@ -2029,7 +2029,7 @@ const WEB3FORMS_KEY = "fe58ba56-7f1b-465e-9e2c-fadc1c771b00";
    Türkçe dışında bir dil kullanan tarayıcılara altta kendi dillerinde bir öneri çıkar.
    Ayrıca sayfa lang="tr" olduğu için Chrome/Edge kendi çeviri önerisini de gösterir. */
 {
-  const SITE = "https://zynpsn.github.io/kedipedia/";
+  const SITE = "https://kedipedia.netlify.app/";
   const LANGS = [
     ["en", "English", "İngilizce", "Read this page in English"], ["de", "Deutsch", "Almanca", "Diese Seite auf Deutsch lesen"],
     ["fr", "Français", "Fransızca", "Lire cette page en français"], ["es", "Español", "İspanyolca", "Leer esta página en español"],
@@ -2041,7 +2041,7 @@ const WEB3FORMS_KEY = "fe58ba56-7f1b-465e-9e2c-fadc1c771b00";
   ];
   const proxied = /\.translate\.goog$/.test(location.hostname);
   const here = /^https?:$/.test(location.protocol) && !proxied ? location.origin + location.pathname : SITE;
-  /* Google Çeviri'nin sayfa çeviri adresi: zynpsn.github.io → zynpsn-github-io.translate.goog */
+  /* Google Çeviri'nin sayfa çeviri adresi: kedipedia.netlify.app → kedipedia-netlify-app.translate.goog */
   const urlFor = code => {
     const u = new URL(here), host = u.hostname.replace(/-/g, "--").replace(/\./g, "-");
     const q = new URLSearchParams({ _x_tr_sl: "tr", _x_tr_tl: code, _x_tr_hl: code, _x_tr_pto: "wapp" });
