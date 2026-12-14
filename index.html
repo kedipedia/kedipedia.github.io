@@ -2163,7 +2163,7 @@ function buildOwnPosts() {
     const comments = o.comments.map((text, k) => ({ id: -(++mockSeq), username: others[(i * 3 + k * 2) % others.length], text,
       created: created + (k + 1) * Math.min(H, (now - created) / (o.comments.length + 1)) })).reverse();
     mockPosts.push({ id: -2001 - i, ref: "own" + (i + 1), mock: true, src: o.src, path: "", breed_id: MIX.id, breed_name: o.tur,
-      kind: o.kind, caption: o.caption, username: o.u, created, can_delete: false, comments, pawN: [24, 9, 17, 31, 12, 20, 8, 27][i] || 10 });
+      kind: o.kind, caption: o.caption, username: o.u, created, can_delete: false, comments, pawN: [16, 7, 12, 20, 9, 14, 5, 18][i] || 8 });
   });
 }
 async function buildMockContent() {
@@ -2448,7 +2448,11 @@ try { localStorage.removeItem("kp_mockpaw"); } catch {}
 const userLink = name => `<button class="ulink" type="button" data-user="${esc(name)}">@${esc(name)}</button>`;
 /* Hazır paylaşımların patileri "mock_paws" tablosunda (ornek-patiler.sql). Tablo yoksa tarayıcıda tutulur. */
 const MPAW = { ok: true, n: new Map(), mine: new Set() };
-const pawCount = p => p.mock ? (p.pawN || 0) + (MPAW.ok ? (MPAW.n.get(p.ref) || 0) : (mockPawMine.has(p.id) ? 1 : 0)) : (PAW.n.get(p.id) || 0);
+/* Sitenin ilk paylaşımları (15 Aralık 2026'dan önce) örnek paylaşımlar gibi bir başlangıç patisiyle gösterilir;
+   gerçek patiler bunun üstüne eklenir. Bu tarihten sonraki paylaşımlar 0'dan başlar. */
+const PAW_SEED_BEFORE = Date.parse("2026-12-15T00:00:00+03:00");
+const pawSeed = p => (!p.mock && !p.demo && p.created < PAW_SEED_BEFORE && Number.isFinite(+p.id)) ? 5 + (Math.abs(+p.id * 7919) % 16) : 0;
+const pawCount = p => p.mock ? (p.pawN || 0) + (MPAW.ok ? (MPAW.n.get(p.ref) || 0) : (mockPawMine.has(p.id) ? 1 : 0)) : pawSeed(p) + (PAW.n.get(p.id) || 0);
 const pawMine = p => p.mock ? (MPAW.ok ? MPAW.mine.has(p.ref) : mockPawMine.has(p.id)) : PAW.mine.has(p.id);
 const pawBtn = (p, big) => p.demo || (!p.mock && !PAW.ok) ? "" :
   `<button class="pawbtn${big ? " big" : ""}" type="button" data-paw="${p.id}" aria-pressed="${pawMine(p)}" aria-label="Pati bırak">🐾 <span>${pawCount(p)}</span></button>`;
@@ -2676,7 +2680,7 @@ async function loadWeekly() {
     const { data, error } = await sb.from("weekly_top").select("photo_id,n").maybeSingle();
     if (!error && data && data.n > 0 && data.n >= bestN) {
       const rows = await qPhotos(cols => sb.from("photos").select(cols).eq("id", data.photo_id).limit(1));
-      if (rows[0]) { best = toPost(rows[0]); PAW.n.set(best.id, data.n); bestN = data.n; }
+      if (rows[0]) { best = toPost(rows[0]); PAW.n.set(best.id, data.n); bestN = pawCount(best); }
     }
   } catch {}
   const w = $("weekly");

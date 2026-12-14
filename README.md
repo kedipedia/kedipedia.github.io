@@ -106,7 +106,7 @@ Diğer ayarlar (`index.html`):
    ```
 5. `index.html`'deki `SUPABASE_URL` ve `SUPABASE_KEY` sabitlerini kendi değerlerinizle değiştirin (§5).
 
-**Örnek veri (seed):** Sitedeki hazır örnek paylaşımlar veritabanında değil, `index.html` içindeki `OWN_MOCK` listesindedir (sahibin kendi kedi fotoğrafları, gömülü). Bu yüzden ayrı bir seed dosyası gerekmez. Bu paylaşımlara gelen yorum ve patiler 06 ve 07 numaralı tablolarda tutulur.
+**Örnek veri (seed):** Sitedeki hazır örnek paylaşımlar veritabanında değil, `index.html` içindeki `OWN_MOCK` listesindedir (sahibin kendi kedi fotoğrafları, gömülü). Bu yüzden ayrı bir seed dosyası gerekmez. Bu paylaşımlara gelen yorum ve patiler 06 ve 07 numaralı tablolarda tutulur. Örnek paylaşımlar ve sitenin ilk gerçek paylaşımları (15 Aralık 2026'dan önce yapılanlar) ekranda bir başlangıç pati sayısıyla gösterilir (`pawN`, `pawSeed`); gerçek patiler bunun üstüne eklenir. Bu tarihten sonraki paylaşımlar 0'dan başlar.
 
 ### b) Supabase hesabı olmadan, yerel PostgreSQL 16'da denemek
 ```bash
