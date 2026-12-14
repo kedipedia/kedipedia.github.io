@@ -2462,6 +2462,8 @@ function updatePawButtons() {
     if (!p.mock && !PAW.ok) { b.remove(); return; }
     b.setAttribute("aria-pressed", String(pawMine(p))); b.querySelector("span").textContent = pawCount(p);
   });
+  /* Pati sayıları değişince haftanın kedisi de güncellensin */
+  clearTimeout(updatePawButtons.t); updatePawButtons.t = setTimeout(() => loadWeekly(), 60);
 }
 async function loadMockPawData(posts) {
   const refs = [...new Set((posts || []).filter(p => p && p.mock && p.ref).map(p => p.ref))];
@@ -2671,20 +2673,36 @@ async function openProfile(name) {
 
 /* ================= HAFTANIN KEDİSİ =================
    Son 7 günde en çok pati alan paylaşım, günün bilgisinin altında gösterilir. */
+/* Son 7 günde ekranda en çok patisi görünen paylaşım (örnek ya da gerçek) seçilir; pati bırakılınca hemen güncellenir */
+let weeklyRow, weeklyKey = "";
 async function loadWeekly() {
-  let best = null, bestN = 0;
   const week = Date.now() - 7 * 864e5;
-  for (const m of mockPosts) { const n = pawCount(m); if (m.created > week && n > bestN) { best = m; bestN = n; } }
-  try {
-    const sb = await getSb();
-    const { data, error } = await sb.from("weekly_top").select("photo_id,n").maybeSingle();
-    if (!error && data && data.n > 0 && data.n >= bestN) {
-      const rows = await qPhotos(cols => sb.from("photos").select(cols).eq("id", data.photo_id).limit(1));
-      if (rows[0]) { best = toPost(rows[0]); PAW.n.set(best.id, data.n); bestN = pawCount(best); }
-    }
-  } catch {}
+  const cands = new Map();
+  for (const m of mockPosts) if (m.created > week) cands.set(m.id, m);
+  for (const p of postsById.values()) if (!p.demo && p.created > week) cands.set(p.id, p);
+  /* Akışta görünmeyen ama veritabanında en çok pati alan paylaşım da aday olsun (sayfa başına bir kez sorulur) */
+  if (weeklyRow === undefined) {
+    weeklyRow = null;
+    try {
+      const sb = await getSb();
+      const { data, error } = await sb.from("weekly_top").select("photo_id,n").maybeSingle();
+      if (!error && data && data.n > 0) {
+        const rows = await qPhotos(cols => sb.from("photos").select(cols).eq("id", data.photo_id).limit(1));
+        if (rows[0]) { weeklyRow = toPost(rows[0]); if (!PAW.n.has(weeklyRow.id)) PAW.n.set(weeklyRow.id, data.n); }
+      }
+    } catch {}
+  }
+  if (weeklyRow && weeklyRow.created > week && !cands.has(weeklyRow.id)) cands.set(weeklyRow.id, postsById.get(weeklyRow.id) || weeklyRow);
+  let best = null, bestN = 0;
+  for (const p of cands.values()) {
+    const n = pawCount(p);
+    if (n > bestN || (n === bestN && best && p.created > best.created)) { best = p; bestN = n; }
+  }
   const w = $("weekly");
-  if (!best || !bestN) { w.hidden = true; return; }
+  if (!best || !bestN) { w.hidden = true; weeklyKey = ""; return; }
+  const key = best.id + ":" + bestN;
+  if (key === weeklyKey && !w.hidden) return;
+  weeklyKey = key;
   postsById.set(best.id, best);
   w.dataset.photo = best.id;
   w.innerHTML = `<img src="${esc(postSrc(best))}" alt="">
