@@ -72,6 +72,20 @@ ul.pts b{color:var(--teal)}
 .zw{color:var(--ink);opacity:.85;font-size:16.5px;line-height:1.4;margin-top:6px}
 .zl{display:inline-block;margin:10px 0 2px;font-size:12.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--teal)}
 .za{color:var(--soft);font-size:16.5px;line-height:1.4}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:30px;margin-top:18px}
+.sh{font-size:21px;color:var(--teal);margin:0 0 12px}
+.clist{display:grid;gap:10px}
+.clist.two-col{grid-template-columns:1fr 1fr;gap:14px 22px;margin-top:24px}
+.cc{display:grid;grid-template-columns:42px 1fr;gap:12px;align-items:center;background:var(--card);border:2px solid var(--line);border-radius:16px;padding:10px 14px}
+.ci{width:42px;height:42px;border-radius:50%;background:var(--chip);border:1px solid var(--line);display:grid;place-items:center;font-size:20px}
+.ch{font-weight:800;font-size:16.5px;line-height:1.25}
+.cp{color:var(--soft);font-size:14px;line-height:1.38;margin-top:2px}
+.note{color:var(--soft);font-size:14px;line-height:1.45;margin:12px 0 0}
+table.bt{width:100%;border-collapse:collapse;font-size:15px;background:var(--card);border:2px solid var(--line);border-radius:16px;overflow:hidden}
+table.bt td{padding:9px 14px;border-bottom:1px solid var(--line)}
+table.bt tr:last-child td{border-bottom:0}
+table.bt td:last-child{color:var(--soft);font-weight:700;text-align:right}
+table.bt td.paid{color:var(--teal)}
 /* kontroller */
 .ui{position:fixed;left:0;right:0;bottom:0;display:flex;align-items:center;justify-content:center;gap:10px;padding:10px;z-index:5;pointer-events:none}
 .ui button{all:unset;pointer-events:auto;cursor:pointer;background:rgba(42,31,23,.9);border:2px solid var(--line);color:var(--ink);width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-size:20px;font-weight:800}
@@ -107,7 +121,7 @@ ul.pts b{color:var(--teal)}
       <svg class="logo" viewBox="0 0 120 100" aria-hidden="true"><path fill="#b8885e" d="M33 46 L37 14 L56 36 Z M87 46 L83 14 L64 36 Z"/><path fill="#f3e6d6" d="M39 40 L41 23 L51 35 Z M81 40 L79 23 L69 35 Z"/><ellipse fill="#d4b08c" cx="60" cy="56" rx="32" ry="26"/><circle fill="#2a1f17" cx="49" cy="53" r="4.5"/><circle fill="#2a1f17" cx="71" cy="53" r="4.5"/><path d="M57 61 h6 l-3 3.5 Z" fill="#d9534f"/><path fill="#e0b98f" d="M8 70 Q34 58 60 69 Q86 58 112 70 L112 94 Q86 82 60 93 Q34 82 8 94 Z"/><path stroke="#3b2a1e" d="M18 76 Q36 69 52 75 M18 83 Q36 76 52 82 M68 75 Q84 69 102 76 M68 82 Q84 76 102 83" stroke-width="2" fill="none" stroke-linecap="round"/><ellipse fill="#f3e6d6" cx="44" cy="68" rx="8" ry="5"/><ellipse fill="#f3e6d6" cx="76" cy="68" rx="8" ry="5"/></svg>
       <h1>Kedipedia</h1>
       <p class="sub">Türkçe kedi ırkları ansiklopedisi<br>ve kedi severler topluluğu</p>
-      <div class="who"><b>Zeynep Esin Kurtuluş</b><br>Anadolu Üniversitesi · Aralık 2026</div>
+      <div class="who"><b>Zeynep Esin Kurtuluş</b><br>Arka Yüz Yazılım Geliştirme · Anadolu Üniversitesi<br>Grup: Kedipedia · Aralık 2026</div>
       <a class="link" href="./" target="_blank" rel="noopener">🐾 kedipedia.github.io</a>
     </div>
     <div style="position:relative">
@@ -119,13 +133,33 @@ ul.pts b{color:var(--teal)}
 
 <!-- 2 Amaç -->
 <section class="slide" aria-label="Amaç">
-  <div class="kicker">Neden Kedipedia?</div>
-  <h2>Projenin amacı</h2>
+  <div class="kicker">Fikir ve problem</div>
+  <h2>Neden Kedipedia?</h2>
   <p class="lead">Kedi ırkları hakkında Türkçe, düzenli ve eğlenceli bir kaynak oluşturmak; kedi severleri de aynı yerde buluşturmak.</p>
   <div class="tiles" style="grid-template-columns:repeat(3,1fr);margin-top:34px">
     <div class="tile"><div class="em">📚</div><h3>Türkçe bilgi</h3><p>Kedi ırkı bilgilerinin çoğu İngilizce. Kedipedia bu bilgileri Türkçe ve tek bir yerde sunuyor.</p></div>
     <div class="tile"><div class="em">🎮</div><h3>Eğlenerek öğrenme</h3><p>Günün bilgisi, kedi testi, etkileşimli kedi ve araçlarla öğrenmek sıkıcı olmuyor.</p></div>
     <div class="tile"><div class="em">🤝</div><h3>Topluluk ve dayanışma</h3><p>Kedi fotoğrafı paylaşma, kayıp kedi ilanı ve yuva arayan kediler için tek adres.</p></div>
+  </div>
+  <div class="foot"><span>Kedipedia</span><span>Zeynep Esin Kurtuluş</span></div>
+</section>
+
+<!-- H Hedef kitle -->
+<section class="slide" aria-label="Hedef kitle ve farklılaşma">
+  <div class="kicker">Hedef kitle ve farklılaşma</div>
+  <h2>Kimin için, neden farklı?</h2>
+  <div class="two">
+    <div><h3 class="sh">🎯 Hedef kitle</h3><div class="clist">
+      <div class="cc"><div class="ci">🏠</div><div><div class="ch">Kedi sahipleri ve sahiplenecekler</div><div class="cp">“Bana hangi ırk uygun?” sorusuna Türkçe cevap arayanlar.</div></div></div>
+      <div class="cc"><div class="ci">🐾</div><div><div class="ch">Sokak kedisi gönüllüleri</div><div class="cp">Kayıp kedi ve yuva ilanlarını tek yerden takip etmek isteyenler.</div></div></div>
+      <div class="cc"><div class="ci">📚</div><div><div class="ch">Öğrenciler ve meraklılar</div><div class="cp">Kedileri eğlenerek öğrenmek isteyen, İngilizce kaynak okumakta zorlananlar.</div></div></div>
+    </div><p class="note">Pazar: Türkçe konuşan kedi severler. Türkiye'de sokak kedileri günlük hayatın parçası.</p></div>
+    <div><h3 class="sh">✨ Farklılaşma</h3><div class="clist">
+      <div class="cc"><div class="ci">🧩</div><div><div class="ch">Hepsi tek yerde, Türkçe</div><div class="cp">Ansiklopedi, topluluk paylaşımları ve kayıp/yuva ilanları aynı sitede.</div></div></div>
+      <div class="cc"><div class="ci">🔒</div><div><div class="ch">Kişisel veri istemez</div><div class="cp">Üyelik için yalnızca kullanıcı adı ve şifre; e-posta ya da telefon yok.</div></div></div>
+      <div class="cc"><div class="ci">🤖</div><div><div class="ch">Yapay zekâ tahmini</div><div class="cp">Fotoğraftaki kedinin türü tarayıcıda tahmin edilir, kullanıcı doğrusunu seçer.</div></div></div>
+      <div class="cc"><div class="ci">😺</div><div><div class="ch">Keyifli deneyim</div><div class="cp">Okşanınca mırlayan kedi, kedi testi; ücretsiz ve reklamsız.</div></div></div>
+    </div></div>
   </div>
   <div class="foot"><span>Kedipedia</span><span>Zeynep Esin Kurtuluş</span></div>
 </section>
@@ -332,6 +366,38 @@ ul.pts b{color:var(--teal)}
   <div class="foot"><span>Kedipedia</span><span>Zeynep Esin Kurtuluş</span></div>
 </section>
 
+<!-- Y1 YZ araçları -->
+<section class="slide" aria-label="Yazılım mühendisliği ve YZ destekli geliştirme">
+  <div class="kicker">Yazılım mühendisliği ve YZ destekli geliştirme</div>
+  <h2>YZ ile nasıl geliştirdim?</h2>
+  <div class="two">
+    <div><h3 class="sh">🛠️ Araçlar ve model</h3><div class="clist">
+      <div class="cc"><div class="ci">💬</div><div><div class="ch">Claude (Anthropic) – Claude Pro</div><div class="cp">claude.ai'de sohbet ve ajan çalışma alanı: kod yazma, dosya hazırlama, kod çalıştırma, tarayıcıda otomatik test.</div></div></div>
+      <div class="cc"><div class="ci">🎯</div><div><div class="ch">Tek model: Claude Opus</div><div class="cp">Tüm proje tek dosyada olduğu için bağlamı tek sohbette tuttum; kod, SQL, test ve sunum tutarlı kaldı.</div></div></div>
+      <div class="cc"><div class="ci">🧠</div><div><div class="ch">Üründeki YZ: MobileNet</div><div class="cp">Hazır görüntü tanıma modeli, TensorFlow.js ile kullanıcının tarayıcısında çalışıyor.</div></div></div>
+    </div></div>
+    <div><h3 class="sh">🧭 Kararlar ve kurallar</h3><div class="clist">
+      <div class="cc"><div class="ci">👩‍💻</div><div><div class="ch">Kararı ben verdim</div><div class="cp">Claude seçenekleri artı/eksileriyle sundu; ben seçtim. Ör. arka uç için Supabase, geri bildirim için Web3Forms, yayın için Netlify → GitHub Pages.</div></div></div>
+      <div class="cc"><div class="ci">📏</div><div><div class="ch">Claude'a verdiğim kurallar</div><div class="cp">Gizli anahtar asla sayfaya yazılmaz · kredi kartı isteyen servis yok · sahte kayıp ilanı yok · tek index.html · Türkçe arayüz.</div></div></div>
+      <div class="cc"><div class="ci">🗄️</div><div><div class="ch">Veritabanı şeması</div><div class="cp">profiles, photos, comments, paws, mock_paws, messages, blocks, feedback · her tabloda RLS kuralları.</div></div></div>
+    </div></div>
+  </div>
+  <div class="foot"><span>Kedipedia</span><span>Zeynep Esin Kurtuluş</span></div>
+</section>
+
+<!-- Y2 LLM kavramları -->
+<section class="slide" aria-label="LLM kavramları ve doğrulama">
+  <div class="kicker">Yazılım mühendisliği ve YZ destekli geliştirme</div>
+  <h2>Bağlam, maliyet, hata ve test</h2>
+  <div class="zgrid">
+    <div class="zc"><div class="zi">🧠</div><div><div class="zq">Bağlam yönetimi</div><div class="zw">Sohbet çok uzayınca Claude önceki konuşmayı özetleyip devam etti; anahtar bilgiler (tablo adları, kurallar) özette korundu.</div><div class="zl">Benim yöntemim</div><div class="za">Hatayı anlatmak için ekran görüntüsü gönderdim, isteği net ve tek tek yazdım.</div></div></div>
+    <div class="zc"><div class="zi">💸</div><div><div class="zq">Token ve maliyet</div><div class="zw">Claude Pro sabit aylık ücretli; token başına ödeme yok ama kullanım sınırı var.</div><div class="zl">Ders</div><div class="za">Küçük düzeltmeleri toplu istemek hem kullanım hem de yayın kredisi açısından daha verimli.</div></div></div>
+    <div class="zc"><div class="zi">⚠️</div><div><div class="zq">Halüsinasyon ve hatalı çıktı</div><div class="zw">Claude bir sorguda yanlış tablo ilişkisi kullandı, paylaşımlar görünmedi; sunum görüntülerinde gerçek olmayan bilgiler vardı.</div><div class="zl">Nasıl yakaladım</div><div class="za">Her değişiklikten sonra siteyi kendim denedim, hatayı ekran görüntüsüyle gösterip düzelttirdim.</div></div></div>
+    <div class="zc"><div class="zi">✅</div><div><div class="zq">Test ve sürüm kontrolü</div><div class="zw">GitHub'da 117+ commit, her yüklemede otomatik yayın. Claude tarayıcı testleri (Playwright) yazdı, SQL'leri PostgreSQL 16'da denedi.</div><div class="zl">Kodu anlamak</div><div class="za">Her değişiklikte neyin değiştiğini sordum; bazı satırları kendim düzenledim.</div></div></div>
+  </div>
+  <div class="foot"><span>Kedipedia</span><span>Zeynep Esin Kurtuluş</span></div>
+</section>
+
 <!-- 13 Zorluklar -->
 <section class="slide" aria-label="Zorluklar ve çözümler">
   <div class="kicker">Süreç</div>
@@ -341,6 +407,60 @@ ul.pts b{color:var(--teal)}
     <div class="zc"><div class="zi">📸</div><div><div class="zq">Paylaştığım fotoğraf kayboluyordu</div><div class="zw">Pati özelliğini ekleyince veritabanı paylaşımı kimin yaptığını karıştırdı, yeni paylaşımlar listede çıkmadı.</div><div class="zl">Çözüm</div><div class="za">Sorguda hangi bağlantıya bakılacağını açıkça yazdım.</div></div></div>
     <div class="zc"><div class="zi">👥</div><div><div class="zq">Hesap değiştirince favoriler karışıyordu</div><div class="zw">Bir hesabın favorileri ve patileri diğer hesapta da görünüyordu.</div><div class="zl">Çözüm</div><div class="za">Her hesabın favorileri ve patileri artık ayrı tutuluyor.</div></div></div>
     <div class="zc"><div class="zi">🐈</div><div><div class="zq">Kedi ırkı servisi çalışmayı bıraktı</div><div class="zw">Kullandığım bir servis siteye cevap vermeyince karşılaştırma aracı “yükleniyor”da kaldı.</div><div class="zl">Çözüm</div><div class="za">Bilgiler başka bir kaynaktan alınıyor, önemli fotoğraflar da siteye gömüldü.</div></div></div>
+  </div>
+  <div class="foot"><span>Kedipedia</span><span>Zeynep Esin Kurtuluş</span></div>
+</section>
+
+<!-- K Çözülemeyen kısıtlar -->
+<section class="slide" aria-label="Çözülemeyen kısıtlar">
+  <div class="kicker">Çözülemeyen kısıtlar</div>
+  <h2>Hâlâ eksik olanlar ve nedenleri</h2>
+  <div class="clist two-col">
+    <div class="cc"><div class="ci">🔑</div><div><div class="ch">Karşılaştırmada puanlar yok</div><div class="cp">TheCatAPI anahtarsız erişimi kapattı. Anahtar alınsa bile statik sitede herkes görebilir; gizli tutmak için sunucu gerekir.</div></div></div>
+    <div class="cc"><div class="ci">🤖</div><div><div class="ch">YZ tahmini sınırlı</div><div class="cp">MobileNet genel bir model; yalnızca birkaç kedi türünü (tekir, Siyam, İran…) tanıyor. Özel model eğitmek veri ve zaman ister; kullanıcı ırkı listeden düzeltiyor.</div></div></div>
+    <div class="cc"><div class="ci">🌐</div><div><div class="ch">Dış servislere bağımlılık</div><div class="cp">Bilgi, çeviri ve fotoğraflar ücretsiz servislerden geliyor. Servis kapanırsa yedek gösteriliyor ama içerik eksik kalabiliyor.</div></div></div>
+    <div class="cc"><div class="ci">📍</div><div><div class="ch">Kayıp ilanları haritada yok</div><div class="cp">Konum bilgisi kişisel veri riski taşıdığı için bilerek eklenmedi; yer bilgisi yazıyla giriliyor.</div></div></div>
+    <div class="cc"><div class="ci">✉️</div><div><div class="ch">E-posta doğrulaması yok</div><div class="cp">Üyelik yalnızca kullanıcı adıyla; kişisel veri istememek için. Bu yüzden şifre e-postayla değil, önceden alınan 6 haneli kurtarma koduyla sıfırlanıyor.</div></div></div>
+    <div class="cc"><div class="ci">🖥️</div><div><div class="ch">Sunucu kodu yok</div><div class="cp">Site statik; tüm kurallar veritabanında (RLS ve sınırlar). Daha karmaşık işler için sunucu gerekir.</div></div></div>
+  </div>
+  <div class="foot"><span>Kedipedia</span><span>Zeynep Esin Kurtuluş</span></div>
+</section>
+
+<!-- B Bütçe ve iş bölümü -->
+<section class="slide" aria-label="Bütçe, kaynaklar ve iş bölümü">
+  <div class="kicker">Bütçe, kaynaklar ve ekip içi iş bölümü</div>
+  <h2>Ne harcandı, kim ne yaptı?</h2>
+  <div class="two">
+    <div><h3 class="sh">💰 Bütçe ve kaynaklar</h3>
+      <table class="bt">
+        <tr><td>Claude Pro (YZ asistanı)</td><td class="paid">Ücretli · aylık abonelik</td></tr>
+        <tr><td>GitHub + GitHub Pages</td><td>Ücretsiz</td></tr>
+        <tr><td>Supabase (veritabanı, üyelik, depolama)</td><td>Ücretsiz katman</td></tr>
+        <tr><td>Web3Forms (geri bildirim e-postası)</td><td>Ücretsiz</td></tr>
+        <tr><td>catfact.ninja · Wikipedia · MyMemory · TensorFlow.js</td><td>Ücretsiz</td></tr>
+        <tr><td>Alan adı</td><td>Yok (ücretsiz github.io)</td></tr>
+      </table>
+      <p class="note">Netlify'ın ücretsiz katmanı denendi: ayda 300 kredi, her yayın 15 kredi. Sınıra yaklaşınca site sınırsız yayın yapılabilen GitHub Pages'e taşındı.</p>
+    </div>
+    <div><h3 class="sh">👩‍💻 İş bölümü (tek kişilik proje)</h3>
+      <div class="clist">
+        <div class="cc"><div class="ci">🙋‍♀️</div><div><div class="ch">Zeynep Esin Kurtuluş</div><div class="cp">Fikir ve gereksinimler · arayüz ve özellik kararları · içerik (kendi kedi fotoğraflarım) · Supabase kurulumu · bilgisayar ve telefonda test · GitHub ve yayın · sunum</div></div></div>
+        <div class="cc"><div class="ci">🤖</div><div><div class="ch">Claude (YZ asistanı)</div><div class="cp">Kod ve SQL taslakları · otomatik tarayıcı testleri · hata ayıklama · sunum taslağı</div></div></div>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><span>Kedipedia</span><span>Zeynep Esin Kurtuluş</span></div>
+</section>
+
+<!-- G Gelecek vizyonu -->
+<section class="slide" aria-label="Gelecek vizyonu">
+  <div class="kicker">Gelecek vizyonu</div>
+  <h2>Sırada ne var?</h2>
+  <p class="lead">Kedipedia'yı büyütmek için öncelikli üç adım:</p>
+  <div class="tiles" style="grid-template-columns:repeat(3,1fr);margin-top:10px">
+    <div class="tile"><div class="em">📲</div><h3>Uygulama olarak yükleme</h3><p>Telefonun ana ekranına eklenip uygulama gibi açılabilmesi.</p></div>
+    <div class="tile"><div class="em">🔔</div><h3>Bildirimler</h3><p>Yeni mesaj gelince haber verme; konum izni verilirse yakındaki kayıp ilanlarını bildirme.</p></div>
+    <div class="tile"><div class="em">🏷️</div><h3>Kendi alan adı</h3><p>kedipedia.github.io yerine kısa ve akılda kalan bir adres.</p></div>
   </div>
   <div class="foot"><span>Kedipedia</span><span>Zeynep Esin Kurtuluş</span></div>
 </section>

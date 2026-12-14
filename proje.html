@@ -31,10 +31,14 @@ h1{font-size:clamp(46px,9vw,78px);font-weight:800;margin-top:6px}
 .c p{margin:0 0 20px;color:var(--soft);flex:1}
 .c .go{align-self:flex-start;background:var(--teal);color:var(--card);font-weight:800;border-radius:999px;padding:10px 20px}
 .c.alt .go{background:transparent;color:var(--teal);border:2px solid var(--teal)}
-.about{margin-top:44px;background:var(--card);border:2px solid var(--line);border-radius:24px;padding:26px clamp(20px,4vw,34px)}
+.about{margin-top:28px;background:var(--card);border:2px solid var(--line);border-radius:24px;padding:26px clamp(20px,4vw,34px)}
 .about h2{font-size:28px;margin-bottom:10px}
 .about p{margin:0 0 12px}
 .tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+table.team{width:100%;border-collapse:collapse;font-size:16px}
+table.team th,table.team td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line)}
+table.team th{color:var(--teal);font-size:14px;text-transform:uppercase;letter-spacing:.05em}
+@media (max-width:560px){table.team th:nth-child(3),table.team td:nth-child(3){display:none}}
 footer{text-align:center;color:var(--soft);font-size:14px;padding:22px 16px 30px}
 footer a{color:var(--teal)}
 </style>
@@ -45,7 +49,7 @@ footer a{color:var(--teal)}
     <svg class="logo" viewBox="0 0 120 100" aria-hidden="true"><path fill="#b8885e" d="M33 46 L37 14 L56 36 Z M87 46 L83 14 L64 36 Z"/><path fill="#f3e6d6" d="M39 40 L41 23 L51 35 Z M81 40 L79 23 L69 35 Z"/><ellipse fill="#d4b08c" cx="60" cy="56" rx="32" ry="26"/><circle fill="#2a1f17" cx="49" cy="53" r="4.5"/><circle fill="#2a1f17" cx="71" cy="53" r="4.5"/><path d="M57 61 h6 l-3 3.5 Z" fill="#d9534f"/><path fill="#e0b98f" d="M8 70 Q34 58 60 69 Q86 58 112 70 L112 94 Q86 82 60 93 Q34 82 8 94 Z"/><path stroke="#3b2a1e" d="M18 76 Q36 69 52 75 M18 83 Q36 76 52 82 M68 75 Q84 69 102 76 M68 82 Q84 76 102 83" stroke-width="2" fill="none" stroke-linecap="round"/><ellipse fill="#f3e6d6" cx="44" cy="68" rx="8" ry="5"/><ellipse fill="#f3e6d6" cx="76" cy="68" rx="8" ry="5"/></svg>
     <h1>Kedipedia</h1>
     <p class="sub">Türkçe kedi ırkları ansiklopedisi ve kedi severler topluluğu</p>
-    <div class="who"><span class="chip">👩‍💻 Zeynep Esin Kurtuluş</span><span class="chip">🎓 Anadolu Üniversitesi</span><span class="chip">📅 Aralık 2026</span></div>
+    <div class="who"><span class="chip">👥 Grup: Kedipedia</span><span class="chip">🎓 Anadolu Üniversitesi</span><span class="chip">📅 Aralık 2026</span></div>
   </header>
 
   <section class="cards" aria-label="Bağlantılar">
@@ -64,6 +68,14 @@ footer a{color:var(--teal)}
       <p>Aynı sunumun indirilebilir PDF hâli.</p>
       <span class="go">PDF indir ↓</span>
     </a>
+  </section>
+
+  <section class="about" aria-labelledby="ekipBaslik">
+    <h2 id="ekipBaslik">Ekip</h2>
+    <table class="team">
+      <thead><tr><th>Ad Soyad</th><th>Bölüm</th><th>Görev</th></tr></thead>
+      <tbody><tr><td>Zeynep Esin Kurtuluş</td><td>Arka Yüz Yazılım Geliştirme</td><td>Tüm aşamalar (tek kişilik proje)</td></tr></tbody>
+    </table>
   </section>
 
   <section class="about">
