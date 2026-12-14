@@ -22,6 +22,7 @@
     function run() {
       if (table === "photo_counts") { const c = {}; db.photos.forEach(p => c[p.breed_id] = (c[p.breed_id] || 0) + 1); return { data: Object.entries(c).map(([breed_id, n]) => ({ breed_id, n })), error: null }; }
       if (window.__fake.missing && window.__fake.missing.includes(table)) return err(`relation "public.${table}" does not exist`);
+      if (window.__fake.missing && window.__fake.missing.includes("city") && table === "photos" && (/city/.test(cols) || (payload && "city" in payload))) return err("column photos.city does not exist");
       if (window.__fake.missing && window.__fake.missing.includes("adopt") && table === "photos" && (/adopt/.test(cols) || (payload && "adopt" in payload) || filters.adoptFilter)) return err("column photos.adopt does not exist");
       if (table === "mock_paw_counts") {
         const c = {}; db.mock_paws.forEach(r => c[r.mock_ref] = (c[r.mock_ref] || 0) + 1);

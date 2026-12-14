@@ -241,6 +241,9 @@ body.welcoming{overflow:hidden}
 .lostbox{background:var(--chip);border:2px solid #b91c1c;border-radius:16px;padding:12px 14px;margin:4px 0}
 .lostfields{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:10px;background:var(--chip);border-radius:16px;padding:12px}
 .lostfields[hidden]{display:none}
+#cityField{background:var(--chip);border-radius:16px;padding:12px;margin:0}
+#cityField[hidden]{display:none}
+#cityField select{max-width:340px}
 .lostfields .field{margin:0}
 .adopttag{position:absolute;top:8px;left:8px;background:#c2410c;color:#fff;font-size:12px;font-weight:800;padding:3px 10px;border-radius:999px}
 .adoptbox{background:var(--chip);border:2px dashed var(--teal);border-radius:16px;padding:12px 14px;margin:4px 0}
@@ -527,9 +530,10 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
         <label class="row" style="gap:8px;font-weight:700"><input type="checkbox" id="adoptIn"> 🏠 Bu kedi yuva arıyor (sahiplendirme ilanı)</label>
         <p class="hint" id="adoptHint" hidden style="margin-top:-6px">İlgilenenler sana mesaj atarak ulaşacak. Telefon numaranı ya da adresini açıklamaya yazma.</p>
         <label class="row" style="gap:8px;font-weight:700"><input type="checkbox" id="lostIn"> 🔍 Kedim kayboldu (kayıp ilanı)</label>
+        <div class="field" id="cityField" hidden><label for="citySel">İl</label><select id="citySel"><option value="">İl seç</option><option>Adana</option><option>Adıyaman</option><option>Afyonkarahisar</option><option>Ağrı</option><option>Aksaray</option><option>Amasya</option><option>Ankara</option><option>Antalya</option><option>Ardahan</option><option>Artvin</option><option>Aydın</option><option>Balıkesir</option><option>Bartın</option><option>Batman</option><option>Bayburt</option><option>Bilecik</option><option>Bingöl</option><option>Bitlis</option><option>Bolu</option><option>Burdur</option><option>Bursa</option><option>Çanakkale</option><option>Çankırı</option><option>Çorum</option><option>Denizli</option><option>Diyarbakır</option><option>Düzce</option><option>Edirne</option><option>Elazığ</option><option>Erzincan</option><option>Erzurum</option><option>Eskişehir</option><option>Gaziantep</option><option>Giresun</option><option>Gümüşhane</option><option>Hakkari</option><option>Hatay</option><option>Iğdır</option><option>Isparta</option><option>İstanbul</option><option>İzmir</option><option>Kahramanmaraş</option><option>Karabük</option><option>Karaman</option><option>Kars</option><option>Kastamonu</option><option>Kayseri</option><option>Kilis</option><option>Kırıkkale</option><option>Kırklareli</option><option>Kırşehir</option><option>Kocaeli</option><option>Konya</option><option>Kütahya</option><option>Malatya</option><option>Manisa</option><option>Mardin</option><option>Mersin</option><option>Muğla</option><option>Muş</option><option>Nevşehir</option><option>Niğde</option><option>Ordu</option><option>Osmaniye</option><option>Rize</option><option>Sakarya</option><option>Samsun</option><option>Şanlıurfa</option><option>Siirt</option><option>Sinop</option><option>Şırnak</option><option>Sivas</option><option>Tekirdağ</option><option>Tokat</option><option>Trabzon</option><option>Tunceli</option><option>Uşak</option><option>Van</option><option>Yalova</option><option>Yozgat</option><option>Zonguldak</option></select></div>
         <div class="lostfields" id="lostFields" hidden>
           <div class="field"><label for="lostName">Kedinin adı</label><input id="lostName" maxlength="40" placeholder="ör. Pamuk" autocomplete="off"></div>
-          <div class="field"><label for="lostWhere">En son görüldüğü yer</label><input id="lostWhere" maxlength="80" placeholder="ör. Tepebaşı, Eskişehir" autocomplete="off"></div>
+          <div class="field"><label for="lostWhere">En son görüldüğü yer (ilçe, semt)</label><input id="lostWhere" maxlength="80" placeholder="ör. Tepebaşı, Hoşnudiye" autocomplete="off"></div>
           <div class="field"><label for="lostWhen">Kaybolduğu gün</label><input id="lostWhen" type="date"></div>
           <p class="hint" style="margin:0;grid-column:1/-1">Ev adresini yazma; semt ve şehir yeterli. Kedini gören kişi sana mesaj atarak ulaşacak.</p>
         </div>
@@ -1171,13 +1175,14 @@ function openDetail(id, keepScroll, photo) {
       ${photo && photo.caption ? `<p class="desc" style="margin:0;font-style:italic">“${esc(photo.caption)}” <span class="hint">— ${photo.demo ? "örnek paylaşım" : userLink(photo.username)}</span></p>` : ""}
       ${photo && !photo.demo ? `<div class="row">${pawBtn(photo, true)}</div>` : ""}
       ${photo && photo.lost ? `<div class="lostbox">🔍 <b>${photo.lost_name ? esc(photo.lost_name) + " kayıp!" : "Bu kedi kayıp!"}</b>
+        ${photo.city ? `<br>🏙️ İl: <b>${esc(photo.city)}</b>` : ""}
         <br>📍 En son görüldüğü yer: <b>${esc(photo.lost_where || "belirtilmemiş")}</b>${photo.lost_when ? `<br>📅 Kaybolduğu gün: <b>${esc(trDate(photo.lost_when))}</b>` : ""}
         <br>Gördüysen paylaşan kişiye (${userLink(photo.username)}) haber ver.
         <div class="row" style="margin-top:8px;gap:8px">
           ${!photo.can_delete && photo.user_id ? `<button class="btn" type="button" data-msguser="${esc(photo.user_id)}" data-msgname="${esc(photo.username)}" style="min-height:40px;padding:6px 16px">💬 Gördüm, mesaj gönder</button>` : ""}
           ${photo.can_delete ? `<button class="btn" type="button" data-lostoff="${photo.id}" style="min-height:40px;padding:6px 16px">🎉 Bulundu, ilanı kaldır</button>` : ""}
         </div></div>` : ""}
-      ${photo && photo.adopt ? `<div class="adoptbox">🏠 <b>Bu kedi yuva arıyor.</b> Sahiplenmek istersen ${userLink(photo.username)} ile mesajlaşabilirsin. Telefon numaranı ya da adresini yorumlarda herkese açık paylaşma.
+      ${photo && photo.adopt ? `<div class="adoptbox">🏠 <b>Bu kedi yuva arıyor${photo.city ? " · 📍 " + esc(photo.city) : ""}.</b> Sahiplenmek istersen ${userLink(photo.username)} ile mesajlaşabilirsin. Telefon numaranı ya da adresini yorumlarda herkese açık paylaşma.
         ${!photo.can_delete && photo.user_id ? `<div style="margin-top:8px"><button class="btn" type="button" data-msguser="${esc(photo.user_id)}" data-msgname="${esc(photo.username)}" style="min-height:40px;padding:6px 16px">💬 Mesaj gönder</button></div>` : ""}
         ${photo.can_delete ? `<div style="margin-top:8px"><button class="btn" type="button" data-adoptoff="${photo.id}" style="min-height:40px;padding:6px 16px">🎉 Yuva buldu, ilanı kaldır</button></div>` : ""}</div>` : ""}
       ${photo && photo.can_delete ? `<div><button class="btn ghost" type="button" data-delphoto="${photo.id}" data-path="${esc(photo.path)}" style="color:#c0392b;min-height:40px;padding:6px 16px">Bu fotoğrafı sil</button></div>` : ""}
@@ -1636,17 +1641,18 @@ const canDelete = uid => !!session && (session.user.id === uid || session.user.a
 const toPost = r => ({ id: r.id, path: r.path, breed_id: r.breed_id, breed_name: r.breed_name === "Melez / Sokak kedisi" ? "Melez" : r.breed_name, kind: r.kind, caption: r.caption,
   ai_label: r.ai_label || "", ai_conf: r.ai_conf,
   username: r.profiles?.username || "?", user_id: r.user_id, created: Date.parse(r.created_at), can_delete: canDelete(r.user_id), adopt: !!r.adopt,
-  lost: !!r.lost, lost_name: r.lost_name || "", lost_where: r.lost_where || "", lost_when: r.lost_when || "" });
+  lost: !!r.lost, lost_name: r.lost_name || "", lost_where: r.lost_where || "", lost_when: r.lost_when || "", city: r.city || "" });
 /* Not: "paws" tablosu da photos ile profiles'ı bağladığı için hangi bağlantının kullanılacağı açıkça yazılıyor */
 const PHOTO_COLS = "id,breed_id,breed_name,kind,caption,path,ai_label,ai_conf,created_at,user_id,profiles!photos_user_id_fkey(username)";
 /* "adopt" sütunu yeni-ozellikler.sql çalıştırılınca gelir; yoksa onsuz devam edilir */
-let ADOPT_OK = true, LOST_OK = true;
-const photoCols = () => PHOTO_COLS + (ADOPT_OK ? ",adopt" : "") + (LOST_OK ? ",lost,lost_name,lost_where,lost_when" : "");
+/* "city" (il) sütunu il-bilgisi.sql ile gelir; yoksa onsuz devam edilir */
+let ADOPT_OK = true, LOST_OK = true, CITY_OK = true;
+const photoCols = () => PHOTO_COLS + (ADOPT_OK ? ",adopt" : "") + (LOST_OK ? ",lost,lost_name,lost_where,lost_when" : "") + (CITY_OK ? ",city" : "");
 async function qPhotos(build) {
   let res = await build(photoCols());
-  for (let i = 0; i < 2 && res.error; i++) {
+  for (let i = 0; i < 3 && res.error; i++) {
     const m = res.error.message || "";
-    if (LOST_OK && /lost/i.test(m)) LOST_OK = false; else if (ADOPT_OK && /adopt/i.test(m)) ADOPT_OK = false; else break;
+    if (CITY_OK && /city/i.test(m)) CITY_OK = false; else if (LOST_OK && /lost/i.test(m)) LOST_OK = false; else if (ADOPT_OK && /adopt/i.test(m)) ADOPT_OK = false; else break;
     res = await build(photoCols());
   }
   return must(res);
@@ -1913,6 +1919,7 @@ function resetShare(keepMsg) {
   preview.removeAttribute("src"); preview.hidden = true;
   $("caption").value = ""; $("breedSel").value = ""; $("adoptIn").checked = false; $("adoptHint").hidden = true;
   $("lostIn").checked = false; $("lostFields").hidden = true; $("lostName").value = ""; $("lostWhere").value = ""; $("lostWhen").value = "";
+  $("citySel").value = ""; $("cityField").hidden = true;
   document.querySelector("[name=kind][value=benim]").checked = true;
   $("guess").innerHTML = '<span class="hint">Fotoğraf seçince burada ırk tahminleri görünecek.</span>';
   $("shareCancel").hidden = true;
@@ -1930,8 +1937,11 @@ $("shareForm").addEventListener("submit", async e => {
   if (!shot) { shareMsg.textContent = "Önce bir fotoğraf seç."; return; }
   const [id, tur] = $("breedSel").value.split(":");
   if (!id) { shareMsg.textContent = "Bir ırk seç. Emin değilsen \"Melez\" ya da Tekir, Sarman gibi bir tür seçebilirsin."; return; }
+  if (($("lostIn").checked || $("adoptIn").checked) && !$("citySel").value) {
+    shareMsg.textContent = ($("lostIn").checked ? "Kayıp" : "Sahiplendirme") + " ilanı için ili seç."; $("citySel").focus(); return;
+  }
   if ($("lostIn").checked && $("lostWhere").value.trim().length < 2) {
-    shareMsg.textContent = "Kayıp ilanı için kedinin en son görüldüğü yeri yaz (ör. Tepebaşı, Eskişehir)."; $("lostWhere").focus(); return;
+    shareMsg.textContent = "Kayıp ilanı için kedinin en son görüldüğü yeri yaz (ör. Tepebaşı, Hoşnudiye)."; $("lostWhere").focus(); return;
   }
   const btnEl = $("shareBtn"); btnEl.disabled = true; btnEl.textContent = "Yükleniyor…";
   try {
@@ -1946,7 +1956,9 @@ $("shareForm").addEventListener("submit", async e => {
       const where = $("lostWhere").value.trim();
       Object.assign(row, { lost: true, kind: "benim", lost_name: $("lostName").value.trim().slice(0, 40) || null, lost_where: where.slice(0, 80), lost_when: $("lostWhen").value || null });
     }
+    if (row.adopt || row.lost) row.city = $("citySel").value;
     let { data: made, error } = await sb.from("photos").insert(row).select("id");
+    if (error && row.city && /city/i.test(error.message || "")) { delete row.city; CITY_OK = false; ({ data: made, error } = await sb.from("photos").insert(row).select("id")); }
     if (error && row.adopt && /adopt/i.test(error.message || "")) { delete row.adopt; ADOPT_OK = false; ({ data: made, error } = await sb.from("photos").insert(row).select("id")); }
     if (error && row.lost && /lost/i.test(error.message || "")) { error = { message: "Kayıp ilanı özelliği henüz kurulmamış. İlanı vermek için biraz sonra tekrar dene." }; LOST_OK = false; }
     if (error) { await sb.storage.from(BUCKET).remove([path]); throw new Error(trErr(error)); }
@@ -2255,7 +2267,8 @@ const postHtml = p => (postsById.set(p.id, p), `
     <div class="meta">
       <button class="link" type="button" data-photo="${p.id}">${esc(p.breed_name)}</button>
       ${p.caption ? `<span>${esc(p.caption)}</span>` : ""}
-      ${p.lost ? `<span class="lostline">🔍 ${p.lost_name ? esc(p.lost_name) + " · " : ""}📍 ${esc(p.lost_where || "Yer belirtilmemiş")}${p.lost_when ? " · " + esc(trDate(p.lost_when)) : ""}</span>` : ""}
+      ${p.lost ? `<span class="lostline">🔍 ${p.lost_name ? esc(p.lost_name) + " · " : ""}📍 ${p.city ? esc(p.city) + (p.lost_where ? ", " + esc(p.lost_where) : "") : esc(p.lost_where || "Yer belirtilmemiş")}${p.lost_when ? " · " + esc(trDate(p.lost_when)) : ""}</span>` : ""}
+      ${p.adopt && !p.lost && p.city ? `<span class="lostline">🏠 📍 ${esc(p.city)}</span>` : ""}
       <span class="who">${p.demo ? "Örnek paylaşım" : `${userLink(p.username)} · ${p.kind === "sokak" ? "sokakta gördü" : "kendi kedisi"} · ${esc(timeAgo(p.created))}`}</span>
       <div class="mrow">${pawBtn(p)}${p.can_delete ? `<button class="del" type="button" data-delphoto="${p.id}" data-path="${esc(p.path)}">Sil</button>` : ""}</div>
     </div>
@@ -2718,6 +2731,9 @@ document.addEventListener("click", async e => {
 
 /* ================= SAHİPLENDİRME ================= */
 $("adoptIn").addEventListener("change", e => { $("adoptHint").hidden = !e.target.checked; });
+/* İl seçimi: kayıp ya da sahiplendirme ilanı işaretliyse görünür */
+const syncCity = () => { $("cityField").hidden = !($("lostIn").checked || $("adoptIn").checked); };
+$("lostIn").addEventListener("change", syncCity); $("adoptIn").addEventListener("change", syncCity);
 async function loadAdopt() {
   const box = $("adoptFeed");
   const empty = '<p class="hint" style="grid-column:1/-1">Şu an yuva arayan kedi yok. 🏠</p>';

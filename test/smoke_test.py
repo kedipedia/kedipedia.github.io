@@ -72,11 +72,23 @@ async def main():
 
         await pg.set_input_files("#photoIn", {"name": "kedi.jpg", "mimeType": "image/jpeg", "buffer": JPG}); await pg.wait_for_timeout(1500)
         await pg.select_option("#breedSel", "melez:Tekir"); await pg.check("#lostIn")
-        await pg.fill("#lostName", "Pamuk"); await pg.fill("#lostWhere", "Eskişehir, Tepebaşı")
+        check("Kayıp işaretlenince il seçimi çıkıyor", await pg.is_visible("#citySel"))
+        await pg.fill("#lostName", "Pamuk"); await pg.fill("#lostWhere", "Tepebaşı, Hoşnudiye")
+        await pg.click("#shareBtn"); await pg.wait_for_timeout(400)
+        check("İl seçilmeden kayıp ilanı verilemiyor", await pg.evaluate("window.__fake.db.photos.length") == 0 and "ili seç" in await pg.inner_text("#shareMsg"))
+        await pg.select_option("#citySel", "Eskişehir")
         await pg.fill("#caption", "Test ilanı"); await pg.click("#shareBtn"); await pg.wait_for_timeout(1500)
         row = await pg.evaluate("window.__fake.db.photos[0] || null")
-        check("Kayıp kedi ilanı veritabanına kaydediliyor", bool(row) and row.get("lost") is True and row.get("breed_id") == "melez")
-        check("İlan 'Kayıp kediler' listesinde görünüyor", "Pamuk" in await pg.inner_text("#lostFeed"))
+        check("Kayıp kedi ilanı il bilgisiyle kaydediliyor", bool(row) and row.get("lost") is True and row.get("breed_id") == "melez" and row.get("city") == "Eskişehir")
+        lost_text = await pg.inner_text("#lostFeed")
+        check("İlan 'Kayıp kediler' listesinde il ile görünüyor", "Pamuk" in lost_text and "Eskişehir" in lost_text)
+
+        await pg.set_input_files("#photoIn", {"name": "kedi2.jpg", "mimeType": "image/jpeg", "buffer": JPG}); await pg.wait_for_timeout(1500)
+        await pg.select_option("#breedSel", "melez:Tekir"); await pg.check("#adoptIn")
+        check("Sahiplendirmede de il seçimi çıkıyor", await pg.is_visible("#citySel"))
+        await pg.select_option("#citySel", "İzmir"); await pg.fill("#caption", "Yuva arıyor"); await pg.click("#shareBtn"); await pg.wait_for_timeout(1500)
+        check("Sahiplendirme ilanı il bilgisiyle kaydediliyor", await pg.evaluate("window.__fake.db.photos.some(r => r.adopt && r.city === 'İzmir')"))
+        check("İl, 'Yuva arayanlar' listesinde görünüyor", "İzmir" in await pg.inner_text("#adoptFeed"))
 
         mine = pg.locator("#feed .post", has_text="@deneme_kedi").first
         await mine.locator(".pawbtn").click(); await pg.wait_for_timeout(400)

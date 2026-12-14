@@ -1,6 +1,6 @@
 -- YALNIZCA YEREL TEST İÇİN — Supabase'te ÇALIŞTIRMAYIN.
 -- Düz bir PostgreSQL 16'da Supabase'in auth, storage ve anon/authenticated rollerini taklit eder;
--- böylece veritabani/01..09 dosyaları Supabase hesabı olmadan denenebilir (README → Veritabanı kurulumu).
+-- böylece veritabani/01..10 dosyaları Supabase hesabı olmadan denenebilir (README → Veritabanı kurulumu).
 
 do $$ begin create role anon nologin; exception when duplicate_object then null; end $$; do $$ begin create role authenticated nologin; exception when duplicate_object then null; end $$;
 create schema extensions; create extension if not exists pgcrypto with schema extensions; grant usage on schema extensions to anon, authenticated;

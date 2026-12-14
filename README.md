@@ -23,7 +23,7 @@ Kedipedia, kedi ırkları hakkında Türkçe ve eğlenceli bir kaynak sunan, ayn
 **Üyeler** (kullanıcı adı + şifre, e-posta gerekmez) ayrıca:
 - Kedi fotoğrafı paylaşabilir. Yapay zekâ (TensorFlow.js + MobileNet) fotoğraftaki kedinin türünü tarayıcıda tahmin eder, kullanıcı doğrusunu seçer.
 - Paylaşımlara yorum ve 🐾 pati bırakabilir, kullanıcı profillerini görebilir.
-- **Kayıp kedi** ilanı (ad, yer, tarih) ya da **yuva arayan kedi** ilanı verebilir.
+- **Kayıp kedi** ilanı (ad, il, ilçe/semt, tarih) ya da **yuva arayan kedi** ilanı (il) verebilir.
 - Diğer üyelere özel mesaj gönderebilir, istemediği kişiyi engelleyebilir.
 - Favorilerini hesabına göre tutabilir, renk paletini (açık/orta/koyu) ve dili seçebilir, geri bildirim gönderebilir.
 
@@ -32,7 +32,8 @@ Kedipedia, kedi ırkları hakkında Türkçe ve eğlenceli bir kaynak sunan, ayn
 | Katman | Kullanılan |
 |---|---|
 | Ön yüz | HTML5, CSS3, saf JavaScript (çatı yok, derleme yok). Tek dosya: `index.html` |
-| Arka yüz / veritabanı | [Supabase](https://supabase.com): PostgreSQL 15+, Auth (üyelik), Storage (fotoğraflar), Row Level Security (RLS) kuralları, SQL fonksiyonları (RPC) |
+| Arka yüz / veritabanı | [Supabase](https://supabase.com): PostgreSQL 15+, Auth (üyelik), Storage (fotoğraflar), Row Level Security (RLS) kuralları |
+| Sunucu tarafı işlemler | PostgreSQL fonksiyonları ve tetikleyicileri: üye olunca profil oluşturma (`handle_new_user`), gönderi/yorum/mesaj hız sınırları (`limit_photos`, `limit_comments`, `limit_messages`), engelleme kontrolü (`is_blocked`), kurtarma koduyla şifre sıfırlama (`reset_password_with_code`, RPC), yönetici yetkisi (`is_admin`) |
 | Yapay zekâ (üründe) | TensorFlow.js 4 + MobileNet 2 (tarayıcıda görüntü sınıflandırma). İsteğe bağlı: `model/` klasörüne konursa Teachable Machine modeli |
 | Harici API'ler | [catfact.ninja](https://catfact.ninja) (ırk listesi, kedi bilgileri), [TheCatAPI](https://thecatapi.com) (ırk ayrıntıları; şu an anahtarsız erişime kapalı, bkz. §10), Wikipedia / Wikimedia Commons (açıklama ve fotoğraflar), [MyMemory](https://mymemory.translated.net) (İngilizce→Türkçe çeviri), [Web3Forms](https://web3forms.com) (geri bildirimleri e-postaya iletme), Google Çeviri sayfa proxy'si (dil seçimi) |
 | Kütüphaneler (CDN) | `@supabase/supabase-js@2`, `@tensorflow/tfjs@4.22.0`, `@tensorflow-models/mobilenet@2.1.1` (jsDelivr üzerinden, sayfa açılınca yüklenir) |
@@ -64,7 +65,7 @@ cd kedipedia
 
 ## 5. Ortam değişkenleri
 
-Site statik olduğu ve derleme adımı olmadığı için değerler `.env` dosyasından **okunmaz**, `index.html` içindeki sabitlere yazılır. `.env.example` yalnızca hangi değerlerin gerektiğini gösterir:
+Ön yüzde derleme adımı olmadığı için değerler `.env` dosyasından **okunmaz**, `index.html` içindeki sabitlere yazılır. `.env.example` yalnızca hangi değerlerin gerektiğini gösterir:
 
 | Değişken (`.env.example`) | `index.html` içindeki sabit | Ne işe yarar | Nereden alınır |
 |---|---|---|---|
@@ -83,7 +84,7 @@ Diğer ayarlar (`index.html`):
 
 ### a) Supabase'te (gerçek kurulum)
 1. https://supabase.com → **New project** açın.
-2. **SQL Editor → New query**'ye girin. `veritabani/` klasöründeki dosyaları **numara sırasıyla** (01 → 09) tek tek yapıştırıp **Run** deyin. Her dosya tekrar çalıştırılabilir (`if not exists`, `create or replace`).
+2. **SQL Editor → New query**'ye girin. `veritabani/` klasöründeki dosyaları **numara sırasıyla** (01 → 10) tek tek yapıştırıp **Run** deyin. Her dosya tekrar çalıştırılabilir (`if not exists`, `create or replace`).
 
    | Dosya | Ne kurar |
    |---|---|
@@ -96,6 +97,7 @@ Diğer ayarlar (`index.html`):
    | `07_ornek-patiler.sql` | Örnek paylaşımlara bırakılan patiler (`mock_paws`, `mock_paw_counts`) |
    | `08_mesajlar.sql` | `messages`, `blocks`, `is_blocked()`, mesaj sınırı (10 dakikada en fazla 30) |
    | `09_kayip-ilanlari.sql` | Kayıp kedi ilanı alanları (`lost`, `lost_name`, `lost_where`, `lost_when`) |
+   | `10_il-bilgisi.sql` | Kayıp ve sahiplendirme ilanlarına il bilgisi (`city`) |
 
 3. **Authentication → Sign In / Providers → Email**'de "Confirm email" seçeneğini **kapatın**. Üyelik kullanıcı adıyla yapılır; site arka planda `kullaniciadi@uye.kedipedia.app` biçiminde gerçek olmayan bir adres üretir.
 4. Kendinizi yönetici yapmak için (geri bildirimleri okumak, uygunsuz paylaşımı silmek), sitede üye olduktan sonra:
@@ -110,7 +112,7 @@ Diğer ayarlar (`index.html`):
 ```bash
 createdb kedipedia_test
 psql -d kedipedia_test -v ON_ERROR_STOP=1 -f veritabani/yerel-test/00_supabase-taklidi.sql
-for f in veritabani/0*.sql; do psql -d kedipedia_test -v ON_ERROR_STOP=1 -f "$f"; done
+for f in veritabani/[01]*.sql; do psql -d kedipedia_test -v ON_ERROR_STOP=1 -f "$f"; done
 psql -d kedipedia_test -c '\dt public.*'
 ```
 `00_supabase-taklidi.sql` Supabase'in `auth`, `storage` şemalarını ve `anon`/`authenticated` rollerini taklit eder. **Supabase'te çalıştırmayın.**
@@ -144,7 +146,7 @@ pip install playwright
 python -m playwright install chromium
 python test/smoke_test.py
 ```
-Test, siteyi gerçek bir Chromium tarayıcısında açar. Supabase yerine bellekte çalışan `test/fake-supabase.js`'i kullanır, dış servisleri sabit cevaplarla taklit eder ve şunları kontrol eder: sayfa hatasız açılıyor mu, ırklar listeleniyor mu, "Melez" kartı alfabetik yerinde mi, üye olunabiliyor mu, kayıp kedi ilanı kaydedilip listede görünüyor mu, pati bırakılabiliyor mu, ilan Melez sayfasında görünüyor mu. Beklenen çıktı: `9/9 kontrol geçti.`
+Test, siteyi gerçek bir Chromium tarayıcısında açar. Supabase yerine bellekte çalışan `test/fake-supabase.js`'i kullanır, dış servisleri sabit cevaplarla taklit eder ve şunları kontrol eder: sayfa hatasız açılıyor mu, ırklar listeleniyor mu, "Melez" kartı alfabetik yerinde mi, üye olunabiliyor mu, il seçilmeden ilan verilmesi engelleniyor mu, kayıp ve sahiplendirme ilanları il bilgisiyle kaydedilip listelerde görünüyor mu, pati bırakılabiliyor mu, ilan Melez sayfasında görünüyor mu. Beklenen çıktı: `14/14 kontrol geçti.`
 
 **SQL testleri:** §6-b'deki komutlar bütün tabloların hatasız kurulduğunu doğrular.
 
@@ -152,12 +154,12 @@ Test, siteyi gerçek bir Chromium tarayıcısında açar. Supabase yerine bellek
 
 ## 11. Bilinen sorunlar ve kısıtlar
 
-- **TheCatAPI** anahtarsız erişimi kapattı (HTTP 403). Bu yüzden ırk karşılaştırmasında enerji/sevgi gibi puanlar ve bazı ırk fotoğrafları yok. Anahtar alınsa bile statik sitede herkes görebileceği için gizli tutmak bir sunucu gerektirir. Önemli ırk fotoğrafları sayfaya gömüldü.
+- **TheCatAPI** anahtarsız erişimi kapattı (HTTP 403). Bu yüzden ırk karşılaştırmasında enerji/sevgi gibi puanlar ve bazı ırk fotoğrafları yok. Anahtar alınsa bile tarayıcıda çalışan kodda herkes görebileceği için gizli tutmak ayrı bir sunucu fonksiyonu gerektirir. Önemli ırk fotoğrafları sayfaya gömüldü.
 - **Yapay zekâ tahmini sınırlı:** MobileNet genel bir model. Yalnızca kedi olup olmadığını, Siyam ve İran kedilerini ve tekir/melez görünümünü ayırt edebiliyor. Diğer ırkları kullanıcı listeden seçiyor. Model bazı ağlarda yüklenemezse "Tekrar dene" düğmesi çıkıyor.
 - **Dış servislere bağımlılık:** Kedi bilgisi, çeviri (MyMemory'nin günlük sınırı var) ve Wikipedia fotoğrafları dış servislerden geliyor. Servis cevap vermezse yedek içerik ya da uyarı gösteriliyor.
 - **E-posta yok:** Kişisel veri istememek için üyelik yalnızca kullanıcı adıyla yapılıyor. Şifre e-postayla değil, önceden alınan 6 haneli kurtarma koduyla sıfırlanıyor.
 - **Kayıp ilanları haritada değil:** Konum kişisel veri riski taşıdığı için bilerek eklenmedi. Yer bilgisi yazıyla giriliyor.
-- **Sunucu tarafı kod yok:** Bütün güvenlik ve sınırlar veritabanında (RLS, fonksiyonlar, mesaj sınırı) uygulanıyor.
+- **Ayrı bir arka uç sunucusu (Node, Python vb.) yok:** Sunucu tarafı işler Supabase'te PostgreSQL fonksiyonları, tetikleyiciler ve RLS kurallarıyla yapılıyor. Gizli anahtar gerektiren işler için ek bir sunucu fonksiyonu gerekir.
 - **Tarayıcı ses kuralı:** Tarayıcılar tıklamadan ses çalmaya izin vermediği için girişte "Kedipedia'ya gir" ekranı var.
 
 ## 12. Ekip ve iş bölümü
@@ -179,7 +181,7 @@ sunum.html                 Sunum (klavye/dokunmatik ile gezilir)
 kedipedia-paylasim.png     Sosyal medya paylaşım görseli
 kedipedia-simge.png        Ana ekran / sekme simgesi
 .env.example               Gereken ayarların listesi (bkz. §5)
-veritabani/01..09_*.sql    Supabase şeması ve migration dosyaları (sırayla çalıştırılır)
+veritabani/01..10_*.sql    Supabase şeması ve migration dosyaları (sırayla çalıştırılır)
 veritabani/yerel-test/     Düz PostgreSQL'de denemek için Supabase taklidi
 test/smoke_test.py         Uçtan uca tarayıcı testi
 test/fake-supabase.js      Test için bellekte çalışan sahte Supabase istemcisi
