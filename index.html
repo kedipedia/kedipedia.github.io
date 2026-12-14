@@ -222,6 +222,9 @@ dialog::backdrop{background:rgba(30,18,10,.6)}
 .w-sub{margin:0 0 18px;font-size:18px;color:var(--ink);opacity:.8}
 .w-go{font-size:20px;min-height:58px;padding:12px 34px;box-shadow:0 8px 22px rgba(60,35,20,.25)}
 .w-go:hover{transform:translateY(-2px) scale(1.03)}
+.w-links{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:18px}
+.w-links a{color:var(--ink);text-decoration:none;font-weight:700;font-size:15px;padding:8px 16px;border-radius:999px;background:rgba(0,0,0,.18);border:1px solid rgba(255,255,255,.18)}
+.w-links a:hover,.w-links a:focus-visible{background:rgba(0,0,0,.3);outline:2px solid var(--ink);outline-offset:2px}
 body.welcoming{overflow:hidden}
 @media(prefers-reduced-motion:reduce){.w-in svg{animation:none}}
 /* pati, profil, haftanın kedisi */
@@ -386,6 +389,10 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
     <div class="w-title" id="wTitle">Kedi<em>pedia</em></div>
     <p class="w-sub">Kedi ırklarının Türkçe ansiklopedisi</p>
     <button class="btn w-go" id="welcomeGo" type="button" autofocus>Kedipedia'ya gir 🐾</button>
+    <div class="w-links" role="group" aria-label="Proje bağlantıları">
+      <a href="sunum.html">🎞️ Proje sunumu</a>
+      <a href="proje.html">📄 Proje sayfası</a>
+    </div>
   </div>
 </div>
 <script>
