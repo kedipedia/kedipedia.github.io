@@ -19,6 +19,7 @@ Kedipedia, kedi ırkları hakkında Türkçe ve eğlenceli bir kaynak sunan, ayn
 - "Günün kedi bilgisi"ni okuyabilir. Bilgiler İngilizce kaynaktan gelir ve otomatik Türkçeye çevrilir.
 - Kedi testini çözüp kendilerine uygun ırkları görebilir. Kedi yaşı hesaplayıcı ve ırk karşılaştırma araçlarını kullanabilir.
 - Okşanınca mırlayan, uzun basılınca tıslayan etkileşimli kediyle oynayabilir.
+- "Haftanın kedisi"ni görebilir: patiler oy sayılır, her pazartesi 00:00'da (Türkiye saati) o ana kadarki oylar sayılır ve kazanan bir hafta boyunca gösterilir.
 
 **Üyeler** (kullanıcı adı + şifre, e-posta gerekmez) ayrıca:
 - Kedi fotoğrafı paylaşabilir. Yapay zekâ (TensorFlow.js + MobileNet) fotoğraftaki kedinin türünü tarayıcıda tahmin eder, kullanıcı doğrusunu seçer.

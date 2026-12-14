@@ -2462,8 +2462,6 @@ function updatePawButtons() {
     if (!p.mock && !PAW.ok) { b.remove(); return; }
     b.setAttribute("aria-pressed", String(pawMine(p))); b.querySelector("span").textContent = pawCount(p);
   });
-  /* Pati sayıları değişince haftanın kedisi de güncellensin */
-  clearTimeout(updatePawButtons.t); updatePawButtons.t = setTimeout(() => loadWeekly(), 60);
 }
 async function loadMockPawData(posts) {
   const refs = [...new Set((posts || []).filter(p => p && p.mock && p.ref).map(p => p.ref))];
@@ -2673,42 +2671,49 @@ async function openProfile(name) {
 
 /* ================= HAFTANIN KEDİSİ =================
    Son 7 günde en çok pati alan paylaşım, günün bilgisinin altında gösterilir. */
-/* Son 7 günde ekranda en çok patisi görünen paylaşım (örnek ya da gerçek) seçilir; pati bırakılınca hemen güncellenir */
-let weeklyRow, weeklyKey = "";
+/* ================= HAFTALIK OYLAMA =================
+   Patiler oy sayılır. Her pazartesi 00:00'da (Türkiye saati) o ana kadar verilen patiler sayılır ve en çok oy alan kedi
+   bir hafta boyunca "Haftanın kedisi" olur. Hafta içinde verilen patiler bir sonraki pazartesi sayılır. */
+const TR_OFFSET = 3 * 36e5; /* Türkiye: UTC+3, yaz saati yok */
+function lastMonday(t = Date.now()) {
+  const d = new Date(t + TR_OFFSET), dow = (d.getUTCDay() + 6) % 7; /* pazartesi = 0 */
+  return Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate() - dow) - TR_OFFSET;
+}
+const trDay = t => new Date(t).toLocaleDateString("tr-TR", { day: "numeric", month: "long", timeZone: "Europe/Istanbul" });
+let weeklyDone = 0;
 async function loadWeekly() {
-  const week = Date.now() - 7 * 864e5;
-  const cands = new Map();
-  for (const m of mockPosts) if (m.created > week) cands.set(m.id, m);
-  for (const p of postsById.values()) if (!p.demo && p.created > week) cands.set(p.id, p);
-  /* Akışta görünmeyen ama veritabanında en çok pati alan paylaşım da aday olsun (sayfa başına bir kez sorulur) */
-  if (weeklyRow === undefined) {
-    weeklyRow = null;
-    try {
-      const sb = await getSb();
-      const { data, error } = await sb.from("weekly_top").select("photo_id,n").maybeSingle();
-      if (!error && data && data.n > 0) {
-        const rows = await qPhotos(cols => sb.from("photos").select(cols).eq("id", data.photo_id).limit(1));
-        if (rows[0]) { weeklyRow = toPost(rows[0]); if (!PAW.n.has(weeklyRow.id)) PAW.n.set(weeklyRow.id, data.n); }
-      }
-    } catch {}
-  }
-  if (weeklyRow && weeklyRow.created > week && !cands.has(weeklyRow.id)) cands.set(weeklyRow.id, postsById.get(weeklyRow.id) || weeklyRow);
+  const M = lastMonday();
+  if (weeklyDone === M) return; /* bu haftanın sayımı yapıldı, hafta boyunca değişmez */
+  const iso = new Date(M).toISOString();
+  const votes = new Map(), mockVotes = new Map(), real = [];
+  let counted = false;
+  try {
+    const sb = await getSb();
+    const [r1, r2] = await Promise.all([
+      sb.from("paws").select("photo_id").lt("created_at", iso).limit(10000),
+      sb.from("mock_paws").select("mock_ref").lt("created_at", iso).limit(10000)]);
+    if (!r1.error) { (r1.data || []).forEach(r => votes.set(r.photo_id, (votes.get(r.photo_id) || 0) + 1)); counted = true; }
+    if (!r2.error) (r2.data || []).forEach(r => mockVotes.set(r.mock_ref, (mockVotes.get(r.mock_ref) || 0) + 1));
+    /* adaylar: pazartesiden önce paylaşılmış bütün gerçek paylaşımlar */
+    (await qPhotos(cols => sb.from("photos").select(cols).lt("created_at", iso).order("created_at", { ascending: false }).limit(300)))
+      .forEach(r => real.push(toPost(r)));
+  } catch {}
+  if (!real.length) for (const p of postsById.values()) if (!p.mock && !p.demo && p.created < M) real.push(p);
   let best = null, bestN = 0;
-  for (const p of cands.values()) {
-    const n = pawCount(p);
-    if (n > bestN || (n === bestN && best && p.created > best.created)) { best = p; bestN = n; }
-  }
+  const consider = (p, n) => { if (n > bestN || (n === bestN && best && p.created < best.created)) { best = p; bestN = n; } };
+  for (const m of mockPosts) consider(m, (m.pawN || 0) + (mockVotes.get(m.ref) || 0));
+  for (const p of real) consider(p, pawSeed(p) + (votes.get(p.id) || 0));
   const w = $("weekly");
-  if (!best || !bestN) { w.hidden = true; weeklyKey = ""; return; }
-  const key = best.id + ":" + bestN;
-  if (key === weeklyKey && !w.hidden) return;
-  weeklyKey = key;
+  if (counted) weeklyDone = M; /* sayım başarısızsa akış yüklenince tekrar denenir */
+  else if (!mockPosts.length) return;
+  if (!best || !bestN) { w.hidden = true; return; }
   postsById.set(best.id, best);
   w.dataset.photo = best.id;
   w.innerHTML = `<img src="${esc(postSrc(best))}" alt="">
     <span><span class="wt">🏆 HAFTANIN KEDİSİ</span><br><span class="wb">${esc(best.breed_name)}</span><br>
-    <span class="wm">@${esc(best.username)} · 🐾 ${bestN} pati</span></span>`;
-  w.setAttribute("aria-label", `Haftanın kedisi: ${best.breed_name}, @${best.username}, ${bestN} pati`);
+    <span class="wm">@${esc(best.username)} · 🐾 ${bestN} oy</span><br>
+    <span class="wm" style="opacity:.75">Oylar ${esc(trDay(M))} pazartesi sayıldı · sonraki sayım ${esc(trDay(M + 7 * 864e5))}</span></span>`;
+  w.setAttribute("aria-label", `Haftanın kedisi: ${best.breed_name}, @${best.username}, ${bestN} oy. Oylar her pazartesi sayılır.`);
   w.hidden = false;
 }
 
